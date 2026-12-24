@@ -1,0 +1,130 @@
+{
+  "schema": {
+    "name": "omp",
+    "version": "0.2",
+    "description": "Oh My Pi session JSONL",
+    "events": [
+      {
+        "name": "session-header",
+        "match": {
+          "path": "type",
+          "equals": "session"
+        },
+        "action": "session_context",
+        "fields": {
+          "sessionId": "id",
+          "cwd": "cwd"
+        }
+      },
+      {
+        "name": "user-message",
+        "match": {
+          "path": "message.role",
+          "equals": "user"
+        },
+        "action": "session_init",
+        "fields": {
+          "prompt": {
+            "coalesce": [
+              "message.content.0.text",
+              "message.content"
+            ]
+          }
+        }
+      },
+      {
+        "name": "assistant-message",
+        "match": {
+          "path": "message.role",
+          "equals": "assistant"
+        },
+        "action": "assistant_message",
+        "fields": {
+          "message": {
+            "coalesce": [
+              "message.content.0.text",
+              "message.content.1.text",
+              "message.content.2.text"
+            ]
+          }
+        }
+      },
+      {
+        "name": "tool-use-0",
+        "match": {
+          "path": "message.content.0.type",
+          "equals": "toolCall"
+        },
+        "action": "tool_use",
+        "fields": {
+          "toolId": "message.content.0.id",
+          "toolName": "message.content.0.name",
+          "toolInput": "message.content.0.arguments"
+        }
+      },
+      {
+        "name": "tool-use-1",
+        "match": {
+          "path": "message.content.1.type",
+          "equals": "toolCall"
+        },
+        "action": "tool_use",
+        "fields": {
+          "toolId": "message.content.1.id",
+          "toolName": "message.content.1.name",
+          "toolInput": "message.content.1.arguments"
+        }
+      },
+      {
+        "name": "tool-use-2",
+        "match": {
+          "path": "message.content.2.type",
+          "equals": "toolCall"
+        },
+        "action": "tool_use",
+        "fields": {
+          "toolId": "message.content.2.id",
+          "toolName": "message.content.2.name",
+          "toolInput": "message.content.2.arguments"
+        }
+      },
+      {
+        "name": "tool-use-3",
+        "match": {
+          "path": "message.content.3.type",
+          "equals": "toolCall"
+        },
+        "action": "tool_use",
+        "fields": {
+          "toolId": "message.content.3.id",
+          "toolName": "message.content.3.name",
+          "toolInput": "message.content.3.arguments"
+        }
+      },
+      {
+        "name": "tool-result",
+        "match": {
+          "path": "message.role",
+          "equals": "toolResult"
+        },
+        "action": "tool_result",
+        "fields": {
+          "toolId": "message.toolCallId",
+          "toolName": "message.toolName",
+          "toolResponse": {
+            "coalesce": [
+              "message.content.0.text",
+              "message.content.1.text"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "watch": {
+    "name": "omp",
+    "path": "~/.omp/agent/sessions/**/*.jsonl",
+    "schema": "omp",
+    "startAtEnd": false
+  }
+}

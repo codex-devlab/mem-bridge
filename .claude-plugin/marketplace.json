@@ -1,0 +1,14 @@
+{
+  "name": "mem-bridge",
+  "owner": {
+    "name": "mem-bridge"
+  },
+  "plugins": [
+    {
+      "name": "mem-bridge",
+      "source": "./",
+      "description": "Connect other coding agents to claude-mem"
+    }
+  ],
+  "description": "Connect other coding agents to claude-mem"
+}

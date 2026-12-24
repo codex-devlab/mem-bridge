@@ -1,0 +1,9 @@
+{
+  "name": "mem-bridge",
+  "version": "0.1.0",
+  "description": "Connect other coding agents to claude-mem through transcript watching",
+  "author": {
+    "name": "codex-devlab"
+  },
+  "license": "MIT"
+}

@@ -12,7 +12,7 @@ subprocess.run(["omp", "-p", "--model", sys.argv[1], "--tools", "bash",
                cwd=work, stdin=subprocess.DEVNULL, check=True, timeout=600)
 db = sqlite3.connect(f"file:{os.path.join(os.path.expanduser(os.environ.get('CLAUDE_MEM_DATA_DIR') or '~/.claude-mem'), 'claude-mem.db')}?mode=ro", uri=True)
 prompt = observations = 0
-for _ in range(36):
+for _ in range(180):  # up to 15 minutes: local models are slow
     row = db.execute("select content_session_id from user_prompts where prompt_text like ?",
                      (f"%{marker}%",)).fetchone()
     if row:
